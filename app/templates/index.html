@@ -1,0 +1,96 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Betrun</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="wrap">
+    <h1>Betrun</h1>
+    <p class="muted">Live pick analyzer with smart suggestions (Football & Tennis).</p>
+
+    <div class="card">
+      <h2>Football</h2>
+      <div class="grid grid-3">
+        <div>
+          <label>League (free text e.g. MLS)</label>
+          <input id="league" placeholder="EPL, MLS, UCL..." />
+        </div>
+        <div>
+          <label>Season</label>
+          <input id="season" value="2025" />
+        </div>
+        <div>
+          <label>Derby?</label>
+          <input id="derby" type="checkbox" />
+        </div>
+      </div>
+      <div class="grid grid-2">
+        <div class="rel">
+          <label>Home</label>
+          <input id="home" placeholder="Type team..." oninput="debTeam('home')" autocomplete="off" />
+          <div id="sug-home" class="sugs"></div>
+        </div>
+        <div class="rel">
+          <label>Away</label>
+          <input id="away" placeholder="Type team..." oninput="debTeam('away')" autocomplete="off" />
+          <div id="sug-away" class="sugs"></div>
+        </div>
+      </div>
+      <div class="grid grid-3">
+        <div><label>Odds 1</label><input id="odds1" placeholder="e.g. 2.10" /></div>
+        <div><label>Odds X</label><input id="oddsX" placeholder="e.g. 3.40" /></div>
+        <div><label>Odds 2</label><input id="odds2" placeholder="e.g. 3.20" /></div>
+      </div>
+
+      <details>
+        <summary>Markets (toggle)</summary>
+        <div class="grid grid-3">
+          <label><input class="mk" type="checkbox" checked value="1X2" /> 1X2</label>
+          <label><input class="mk" type="checkbox" checked value="Double Chance" /> Double Chance</label>
+          <label><input class="mk" type="checkbox" checked value="Draw No Bet" /> DNB</label>
+          <label><input class="mk" type="checkbox" checked value="Over/Under" /> Over/Under</label>
+          <label><input class="mk" type="checkbox" checked value="BTTS" /> BTTS</label>
+          <label><input class="mk" type="checkbox" checked value="Team Goals" /> Team Goals</label>
+          <label><input class="mk" type="checkbox" checked value="1X2 + O/U" /> 1X2 + O/U</label>
+          <label><input class="mk" type="checkbox" checked value="DC + BTTS" /> DC + BTTS</label>
+          <label><input class="mk" type="checkbox" checked value="Result + BTTS" /> Result + BTTS</label>
+          <label><input class="mk" type="checkbox" checked value="Correct Score" /> Correct Score</label>
+          <label><input class="mk" type="checkbox" checked value="Clean Sheet" /> Clean Sheet</label>
+          <label><input class="mk" type="checkbox" checked value="Win to Nil" /> Win to Nil</label>
+          <label><input class="mk" type="checkbox" checked value="Winning Margin" /> Winning Margin</label>
+        </div>
+        <div class="grid grid-3">
+          <div><label>O/U lines (comma)</label><input id="ouLines" value="1.5,2.5,3.5" /></div>
+          <div><label>Home TG lines</label><input id="homeTG" value="0.5,1.5" /></div>
+          <div><label>Away TG lines</label><input id="awayTG" value="0.5,1.5" /></div>
+          <div><label>CS groups (e.g. 1:0,2:0,2:1)</label><input id="csGroups" value="1:0,2:0,2:1" /></div>
+        </div>
+      </details>
+
+      <div class="actions">
+        <button onclick="analyzeFootball()">Analyze</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Table Tennis</h2>
+      <div class="grid grid-3">
+        <div><label>Tournament (text)</label><input id="ttTournament" /></div>
+        <div class="rel"><label>Player A</label><input id="ttA" placeholder="Type..." /></div>
+        <div class="rel"><label>Player B</label><input id="ttB" placeholder="Type..." /></div>
+      </div>
+      <div class="grid grid-2">
+        <div><label>Odds A</label><input id="ttOddsA" /></div>
+        <div><label>Odds B</label><input id="ttOddsB" /></div>
+      </div>
+      <div class="actions"><button onclick="analyzeTT()">Analyze</button></div>
+    </div>
+
+    <div id="output"></div>
+  </div>
+  <script src="/static/app.js"></script>
+</body>
+</html>
